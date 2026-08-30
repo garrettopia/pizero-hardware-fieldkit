@@ -1,0 +1,22 @@
+# For more options and information see http://rptl.io/configtxt
+camera_auto_detect=1
+display_auto_detect=1
+dtoverlay=vc4-kms-v3d
+max_framebuffers=2
+disable_fw_kms_setup=1
+disable_overscan=1
+arm_boost=1
+
+[all]
+# === Hardware Modding & Field Kit Configurations ===
+# Enable Hardware UART on GPIO 14 (TX) and GPIO 15 (RX)
+enable_uart=1
+
+# Enable USB OTG Peripheral Mode (Gadget Network)
+dtoverlay=dwc2,dr_mode=peripheral
+
+# Enable Hardware SPI (/dev/spidev0.0, /dev/spidev0.1) for flashrom
+dtparam=spi=on
+
+# Enable Hardware I2C (/dev/i2c-1) on GPIO 2/3 for bus probing
+dtparam=i2c_arm=on

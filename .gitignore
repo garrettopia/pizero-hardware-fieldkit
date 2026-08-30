@@ -1,0 +1,32 @@
+# OS & Editor artifacts
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+env/
+
+# Binary & Flash Dumps
+*.bin
+*.hex
+*.rom
+*.dump
+*.img
+*.img.xz
+
+# Sensitive credentials & State keys
+tailscaled.state
+*.nmconnection
+wpa_supplicant.conf
+id_rsa*
+id_ed25519*
+*.key
+EOF

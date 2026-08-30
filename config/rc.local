@@ -1,0 +1,44 @@
+#!/bin/bash
+# Pi Zero Hardware Field Kit Auto-Boot & Networking Manager
+
+# 1. RAM Overlays for runtime safety
+mkdir -p /dev/shm/home_upper /dev/shm/home_work /dev/shm/root_upper /dev/shm/root_work /run/sshd
+chown 1000:1000 /dev/shm/home_upper /dev/shm/home_work
+mount -t overlay overlay -o lowerdir=/home/garrettopia,upperdir=/dev/shm/home_upper,workdir=/dev/shm/home_work /home/garrettopia 2>/dev/null || true
+mount -t overlay overlay -o lowerdir=/root,upperdir=/dev/shm/root_upper,workdir=/dev/shm/root_work /root 2>/dev/null || true
+
+# 2. RAM mount for /tmp
+mount -t tmpfs tmpfs /tmp -o mode=1777,nosuid,nodev,size=64m 2>/dev/null || true
+
+# 3. Host link failsafe (10.55.0.2)
+ip link set usb0 up 2>/dev/null || true
+ip addr add 10.55.0.2/24 dev usb0 2>/dev/null || true
+
+# 4. Instant SSH startup
+/usr/sbin/sshd -o UseDNS=no || systemctl start ssh 2>/dev/null || true
+
+# 5. Dual-Networking Auto-Detect: Phone Tethering DHCP
+(
+    sleep 2
+    /sbin/dhclient -1 -v -timeout 6 usb0 2>/dev/null || true
+) &
+
+# 6. Start Tailscale
+mkdir -p /var/lib/tailscale /run/tailscale
+if [ ! -f /var/lib/tailscale/tailscaled.state ] && [ -f /boot/firmware/tailscale/tailscaled.state ]; then
+    cp -f /boot/firmware/tailscale/tailscaled.state /var/lib/tailscale/tailscaled.state
+    chmod 600 /var/lib/tailscale/tailscaled.state
+fi
+systemctl start tailscaled 2>/dev/null || /usr/sbin/tailscaled --state=/var/lib/tailscale/tailscaled.state --socket=/run/tailscale/tailscaled.sock --port=41641 &
+
+# 7. Start ser2net if configured
+if which ser2net >/dev/null 2>&1; then
+    ser2net -c /etc/ser2net.conf 2>/dev/null || true
+fi
+
+# 8. Execute custom user boot script if present
+if [ -x /boot/firmware/fieldkit_boot.sh ]; then
+    /boot/firmware/fieldkit_boot.sh &
+fi
+
+exit 0
