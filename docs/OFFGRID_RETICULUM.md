@@ -8,7 +8,7 @@ The Pi Zero Field Kit includes support for the **Reticulum Network Stack (RNS)**
 Reticulum is a cryptography-based networking stack designed to build local, regional, and global communications networks without central authority, telecommunications infrastructure, or internet access.
 
 * **Binary Path**: `/usr/local/bin/rnsd`, `/usr/local/bin/rnstatus`
-* **Configuration Directory**: `/home/garrettopia/.reticulum/` (writable in RAM overlay)
+* **Configuration Directory**: `~/.reticulum/` (writable in RAM overlay)
 
 ---
 

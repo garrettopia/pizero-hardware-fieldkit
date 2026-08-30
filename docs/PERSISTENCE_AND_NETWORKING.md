@@ -9,7 +9,7 @@ The Pi Zero Field Kit uses a hybrid storage and boot architecture designed speci
 * **The Problem**: Raspberry Pi MicroSD cards frequently corrupt when power is disconnected abruptly in the field (e.g. pulling a USB cable or running a battery flat).
 * **The Solution**: 
   * The physical ext4 partition (`/`) is mounted read-only (`ro`).
-  * Runtime directories that need write access (`/home/garrettopia`, `/root`, `/var`, `/etc`) have **RAM OverlayFS** mounts layered on top (`upperdir=/dev/shm/*_upper`).
+  * Runtime directories that need write access (`/home/<user>`, `/root`, `/var`, `/etc`) have **RAM OverlayFS** mounts layered on top (`upperdir=/dev/shm/*_upper`).
   * Temporary files live on a 64MB `tmpfs` RAM disk (`/tmp`).
   * **Result**: Power can be cut at any moment with **zero risk of filesystem corruption**.
 

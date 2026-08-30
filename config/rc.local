@@ -2,9 +2,12 @@
 # Pi Zero Hardware Field Kit Auto-Boot & Networking Manager
 
 # 1. RAM Overlays for runtime safety
+USER_HOME=$(ls -d /home/* 2>/dev/null | head -n 1)
 mkdir -p /dev/shm/home_upper /dev/shm/home_work /dev/shm/root_upper /dev/shm/root_work /run/sshd
-chown 1000:1000 /dev/shm/home_upper /dev/shm/home_work
-mount -t overlay overlay -o lowerdir=/home/garrettopia,upperdir=/dev/shm/home_upper,workdir=/dev/shm/home_work /home/garrettopia 2>/dev/null || true
+chown 1000:1000 /dev/shm/home_upper /dev/shm/home_work 2>/dev/null || true
+if [ -n "$USER_HOME" ] && [ -d "$USER_HOME" ]; then
+    mount -t overlay overlay -o lowerdir="$USER_HOME",upperdir=/dev/shm/home_upper,workdir=/dev/shm/home_work "$USER_HOME" 2>/dev/null || true
+fi
 mount -t overlay overlay -o lowerdir=/root,upperdir=/dev/shm/root_upper,workdir=/dev/shm/root_work /root 2>/dev/null || true
 
 # 2. RAM mount for /tmp

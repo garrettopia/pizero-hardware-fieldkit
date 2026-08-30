@@ -52,7 +52,7 @@ See [docs/PINOUT.md](docs/PINOUT.md) for full wiring tables and SOIC-8 clip pino
 2. Power the Pi Zero from any portable power bank, battery pack, or phone reverse-charge port.
 3. Open an SSH terminal on your phone (e.g., **Termius**, **JuiceSSH**, **ConnectBot**) and connect over Tailscale:
    ```bash
-   ssh garrettopia@<your-tailscale-ip>
+   ssh <username>@<your-tailscale-ip>
    ```
 
 ### 2. UART Serial Console (Routers, ESP32, U-Boot)

@@ -38,7 +38,7 @@ Target wiring for 3.3V TTL Serial:
 | **Pin 10** | GPIO 15 (RX) | Target TX |
 
 * **Connect**: `picocom -b 115200 /dev/serial0`
-* **Remote ser2net**: `socat - TCP:10.55.0.2:7000` (or `TCP:100.124.196.105:7000`)
+* **Remote ser2net**: `socat - TCP:10.55.0.2:7000` (or `TCP:<your-tailscale-ip>:7000`)
 * **Baud rates**:
   * `115200`: ESP32, Modern Routers, U-Boot, Raspberry Pi
   * `57600`: Older routers, specialized modems
